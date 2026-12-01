@@ -21,27 +21,27 @@ in [TUTORIAL.md](TUTORIAL.md).
 | 1 Preset selector | 🟢 Done (0.9.0), follows banks since 0.13.0 |
 | 2.1 User presets (XML) | 🟢 Done (0.10.0), replaced by 2.5 |
 | 2.2 Program-change options, glide time, gate envelope smoothing | 🟢 Done (0.11.0 to 0.13.0) |
-| 2.3 Real factory presets | 🔴 Now "publish downloadable banks": the plugin ships only an **Init** preset (0.32.0); banks are made and shared outside it |
+| 2.3 Real factory presets | 🟢 Done (1.0.0): the plug-in itself ships only an **Init** preset; the installer adds the Starter, Essentials, Explorations and Motion banks (`generated/`) to the user's presets folder, and further banks are shared as files |
 | 2.4 Import / export | 🟢 Done (0.16.0) |
-| 2.5 Banks and preset management (with the 2.6 follow-ups) | 🟡 Done (0.13.0 to 0.21.0); only hand checks of the UI remain |
+| 2.5 Banks and preset management (with the 2.6 follow-ups) | 🟢 Done (0.13.0 to 0.21.0); the UI was checked by hand before 1.0.0 |
 | 3.1 Interaction polish, 3.3 Step grid, 3.5 Level meters, 3.6 Tooltip corners, 3.7 Undo history list | 🟢 Done |
-| 3.9 Debug report | 🟡 Done in 0.45.0 (SETTINGS > HELP > SAVE DEBUG REPORT: JSON + HTML); not built or checked in a host yet |
-| 3.10 In-app help | 🟡 Paged guide and tutorial, F1 and "Help on this" (0.46.0); pictures (0.47.0); POP OUT into a window of its own (0.47.1); read by eye in snapshots, not yet by someone new to the plug-in or with two screens |
-| 3.11 Colour roles | 🟡 Cyan = channel 1, amber = channel 2, green = global lit state, coral = needs a look, purple = macros (0.47.0); the gate knobs and the meters keep cyan / amber by choice; not seen on a real screen in the high-contrast theme |
+| 3.9 Debug report | 🟢 Done in 0.45.0 (SETTINGS > HELP > SAVE DEBUG REPORT: JSON + HTML); checked in a host before 1.0.0 |
+| 3.10 In-app help | 🟡 Paged guide and tutorial, F1 and "Help on this" (0.46.0); pictures (0.47.0); POP OUT into a window of its own (0.47.1); read by eye in snapshots and tried by hand before 1.0.0 |
+| 3.11 Colour roles | 🟡 Cyan = channel 1, amber = channel 2, green = global lit state, coral = needs a look, purple = macros (0.47.0); the gate knobs and the meters keep cyan / amber by choice; reviewed by hand before 1.0.0 |
 | 3.2 Undo / redo, 3.4 Scaling and accessibility, 3.8 Layout | 🟡 Done; leftovers in each item |
-| 4.4 Host sync and time signatures | 🟡 In progress, see [PLAN_timing.md](docs/PLAN_timing.md): phases 1 to 6 done (0.30.0 time signatures and the Standalone transport, 0.31.0 step sizes, lengths and the pattern parameters, 0.32.0 old-format presets and the Init bank, 0.33.0 the two-row grid, timing strip and attention system, 0.34.0 the tabbed settings panel and the docs, 0.35.0 the presets folder button, the banks script and the design notes' extension); a hands-on DAW pass is left |
-| 4.1 Drive oversampling, 4.2 Parameter smoothing | 🟢 Done (0.25.0 to 0.28.0); listening tests left |
-| 4.5 DSP | ⚪ Open |
+| 4.4 Host sync and time signatures | 🟡 In progress, see [PLAN_timing.md](docs/PLAN_timing.md): phases 1 to 6 done (0.30.0 time signatures and the Standalone transport, 0.31.0 step sizes, lengths and the pattern parameters, 0.32.0 old-format presets and the Init bank, 0.33.0 the two-row grid, timing strip and attention system, 0.34.0 the tabbed settings panel and the docs, 0.35.0 the presets folder button, the banks script and the design notes' extension); the DAW pass was done before 1.0.0 |
+| 4.1 Drive oversampling, 4.2 Parameter smoothing | 🟢 Done (0.25.0 to 0.28.0); listened to by hand before 1.0.0 |
+| 4.5 DSP | ⚪ Idea for later (a sidechain trigger) |
 | 4.6 Randomizer, Mutate, Animate | 🟢 Done: the Randomizer (0.36.0 to 0.38.0), Mutate (0.39.0), LEARN FROM MY LIBRARY and Mutate in GENERATE BANK (0.40.0), macros (0.41.0), the morph pad (0.42.0), the animator (0.43.0) and its shape (0.44.0); see [PLAN_generators.md](PLAN_generators.md). The ranges are a first pass: tune them by listening |
-| 4.7 Generated banks | 🟡 Three banks of 127 presets in `generated/` (Essentials, Explorations, Motion), checked by measuring and not yet by listening; not shipped |
+| 4.7 Generated banks | 🟢 Three banks of 127 presets in `generated/` (Essentials, Explorations, Motion), checked by measuring and by listening before 1.0.0; shipped by the installer |
 | 4.3 Soft output clip | 🟢 Done (0.29.0); a limiter with gain reduction is not built |
-| 5.1 Host validation | 🟡 pluginval passes at strictness 5 (0.25.0, 0.28.0, 0.31.0, 0.32.0, 0.33.0, 0.35.0, 0.36.0, 0.38.0, 0.38.1, 0.39.0, 0.40.0, 0.41.0, 0.42.0, 0.43.0, 0.44.0, 0.45.1, 0.46.0, 0.47.0, 0.47.2, 0.47.3 and 0.47.4 and 0.47.5; 0.43.1, 0.45.0 and 0.47.1 were not run on their own); a real DAW has not been tried |
-| 5.2, 5.3 Testing | 🟠 Open |
-| 5.4 Continuous integration | 🟡 Workflows written and linted (build, tests, installer, pluginval, tagged release); waiting for their first run on GitHub |
+| 5.1 Host validation | 🟡 pluginval passes at strictness 5 (0.25.0, 0.28.0, 0.31.0, 0.32.0, 0.33.0, 0.35.0, 0.36.0, 0.38.0, 0.38.1, 0.39.0, 0.40.0, 0.41.0, 0.42.0, 0.43.0, 0.44.0, 0.45.1, 0.46.0, 0.47.0, 0.47.2, 0.47.3 and 0.47.4 and 0.47.5, and 1.0.0 (in CI, with pluginval 1.0.4 pinned, and on an installed copy); 0.43.1, 0.45.0 and 0.47.1 were not run on their own); tried by hand in a real DAW before 1.0.0 |
+| 5.2, 5.3 Testing | ⚪ Idea for later (mouse-driven UI tests, automation and threading stress tests) |
+| 5.4 Continuous integration | 🟢 Done (1.0.0): on every push and pull request GitHub builds, tests, builds and tests the installer and runs pluginval; a `v<version>` tag publishes a release (0.47.5 was the rehearsal, a pre-release; 1.0.0 the first full release). Dependabot keeps the actions current |
 | 6.4 JUCE licence and notices | 🟡 Done: AGPLv3 for everything (`LICENSE`, `THIRD_PARTY_NOTICES.md`), SPDX headers, ABOUT line, README section, fixture banks confirmed; still to do: notices in an installer, recheck the bundled libraries on a JUCE update |
-| 6.1 Installer | 🟡 Built and tested (Inno Setup); not code-signed |
-| 6.2, 6.3 Other platforms, version stamping, 7 Licensing | ⚪ Open |
-| 8 Documentation | 🟡 Kept up to date at each release; the two spec files still need a decision (section 8) |
+| 6.1 Installer | 🟡 Done (1.0.0, Inno Setup): silent-install tests in CI and by hand; the dialogs and an all-users install tried by hand. Not code-signed yet (Windows may warn about an unknown publisher) |
+| 6.2, 6.3 Other platforms, version stamping, 7 Licensing | ⚪ Idea for later |
+| 8 Documentation | 🟢 Kept up to date at each release; the two design specifications are kept privately, not in the repository (1.0.0); README, CONTRIBUTING and SECURITY are in place |
 
 ---
 
@@ -79,7 +79,7 @@ Two options and a glide time in SETTINGS, applied whenever a preset is loaded (b
   well as from a load). `GateSequencer::beginBlock` now rescales the counters with their lengths (also on tempo changes).
   Shuffle only moves a step boundary and never needed it.
 
-### 🔴 2.3 Real factory presets (P2)
+### 🟢 2.3 Real factory presets (P2)
 The plugin ships a **Starter** bank (`resources/banks/Starter.ugbank`, revision 2) with the single preset **Init** (since 0.32.0; the
 ten randomised placeholders were removed, and `tools/make_starter_bank.py` now only writes the old-format test fixture
 `Tests/fixtures/Starter.ugbank`). Banks are made and shared outside the plugin and copied into the presets folder (no downloads in
@@ -255,8 +255,8 @@ reset (or from the start of playback), not over a file.
 
 Left: the pan / balance meters, meter presets and colours, a settable level range (WaveLab's Global Range), the monitor modes
 of a wave editor (edit cursor, selection, file rendering: they do not apply to a plug-in), a loudness history over time, and a
-check of the true-peak filter against the BS.1770 table. Not yet looked at by hand: the panel's layout at other sizes, and
-whether the readings agree with another meter (WaveLab, a loudness plug-in) on real material.
+check of the true-peak filter against the BS.1770 table. Looked at by hand before 1.0.0: the panel's layout at other sizes, and
+whether the readings agree with another meter (WaveLab, a loudness plug-in) on real material: both were checked by hand before 1.0.0.
 
 ### 🟢 3.6 Tooltip corner artifacts (P2)
 Tooltips showed white outside their rounded corners on some hovers. JUCE 8.0.4's `TooltipWindow` is opaque with no per-pixel
@@ -459,7 +459,7 @@ Left: oversampling the soft clip; a knee setting (0.7 is our choice); a gain-red
 ### 🟡 4.4 Host sync improvements and time signatures (P2)
 The scope grew from "use the host's time signature" to "any tempo and time signature, from the host and the Standalone", with
 step sizes, longer patterns, a new preset format and a redesigned timing UI. The decisions and the six phases are in
-[PLAN_timing.md](docs/PLAN_timing.md). All six phases are done (0.30.0 to 0.35.0); what is left is a hands-on DAW pass. The implementation notes, phase by phase:
+[PLAN_timing.md](docs/PLAN_timing.md). All six phases are done (0.30.0 to 0.35.0), and the hands-on DAW pass was done before 1.0.0. The implementation notes, phase by phase:
 
 <details>
 <summary>Phases 1 to 6 (0.30.0 to 0.35.0)</summary>
@@ -548,13 +548,13 @@ preview of cells.
 
 *Tests (0.34.0).* The tabs (what is on each, only the current tab's controls are visible, every control inside the page, the tab buttons, the callbacks of the METERS, HELP and ABOUT buttons, the footer toggle), the TRANSPORT tab's sliders (values, the callbacks, keyboard nudges, greyed out for a host), `Settings::tapTaps` (default, limits, only written when not the default) and `TapTempo::setTaps` (the last intervals only, limits, a change starts over).
 
-**Done in 0.35.0 (phase 6, presets folder, banks script).** `PresetsPage` has a FOLDER button under the bank list (beside BANKS) and two BANKS menu items, "Open the presets folder" and "Rescan the presets folder", driven by two actions: `openFolder` (the editor makes the folder with `PresetLibrary::ensureFolder()` and opens it with `File::startAsProcess()`; the page reports a failure in its message line) and `rescanFolder` (`proc.refreshLibrary()`, then the page reads the library again with `libraryChanged` and counts what it found). Nothing in the plug-in downloads anything. `tools/make_bank.py` writes a `.ugbank` or a bank folder from a JSON description (strict: an unknown key, name or out-of-range value stops it with the path of the mistake; ids are `uuid5` of bank and preset name so that building again gives the same file; `--created` fixes the time stamp). `Tests/fixtures/Example.ugbank` is its output for `tools/example_bank.json`, and the smoke test checks what the plug-in reads from it (new format, categories, the patterns as bit masks, the timing parameters, the chain, the effects). In-app help ("MORE BANKS"), TUTORIAL (sections 9 and 10), README and CHANGELOG describe it. The pluginval pass (strictness 5, 47 VST3 validator tests, none failed) was run by hand on the 0.35.0 build; the hands-on DAW pass is left to be done by hand.
+**Done in 0.35.0 (phase 6, presets folder, banks script).** `PresetsPage` has a FOLDER button under the bank list (beside BANKS) and two BANKS menu items, "Open the presets folder" and "Rescan the presets folder", driven by two actions: `openFolder` (the editor makes the folder with `PresetLibrary::ensureFolder()` and opens it with `File::startAsProcess()`; the page reports a failure in its message line) and `rescanFolder` (`proc.refreshLibrary()`, then the page reads the library again with `libraryChanged` and counts what it found). Nothing in the plug-in downloads anything. `tools/make_bank.py` writes a `.ugbank` or a bank folder from a JSON description (strict: an unknown key, name or out-of-range value stops it with the path of the mistake; ids are `uuid5` of bank and preset name so that building again gives the same file; `--created` fixes the time stamp). `Tests/fixtures/Example.ugbank` is its output for `tools/example_bank.json`, and the smoke test checks what the plug-in reads from it (new format, categories, the patterns as bit masks, the timing parameters, the chain, the effects). In-app help ("MORE BANKS"), TUTORIAL (sections 9 and 10), README and CHANGELOG describe it. The pluginval pass (strictness 5, 47 VST3 validator tests, none failed) was run by hand on the 0.35.0 build; the hands-on DAW pass was done before 1.0.0.
 
 *Tests (0.35.0).* `ensureFolder` makes a missing folder, the FOLDER button runs its action (and does nothing without one), and the example bank (every preset is new-format, the patterns, step sizes, feels, lengths, chain mode and effects come out as described).
 
 </details>
 
-**Still to do.** A hands-on DAW pass; then 1.0 (held back, with the JUCE licence decision).
+**Done in 1.0.0.** The hands-on DAW pass, the licence decision and the release (see section 9 for the one open check).
 
 ### ⚪ 4.5 Sidechain-triggered gate (P3)
 An optional sidechain bus input that triggers steps from level detection.
@@ -709,26 +709,26 @@ Still open: nothing has been loaded in a real DAW yet, so check by hand in at le
   window, and window resizing;
 - saving and reloading a project (preset, bank and settings come back), and several instances sharing the presets folder.
 
-### 🟠 5.2 UI interaction tests (P2)
+### ⚪ 5.2 UI interaction tests (P2)
 The smoke test renders a snapshot but does not drive the mouse. Add tests for step and tie painting, pattern buttons, cyclers,
 the multiplier toggles and the browser (star clicks, right-click and MOVE menus, drag gestures, file dialog callbacks).
 Popup menus and native dialogs are the hard part: wrap them behind injectable functions, as the SAVE AS form's confirmation
 already is.
 
-### 🟠 5.3 Automation and threading checks (P2)
+### ⚪ 5.3 Automation and threading checks (P2)
 Stress test parameter automation from a second thread while processing, and run under ThreadSanitizer or similar where available.
 
-### 🟠 5.4 Continuous integration (P2)
-A GitHub Actions workflow (`.github/workflows/ci.yml`, written and linted, not run on GitHub yet): on every push to main and every pull request it builds the VST3, the Standalone and the test program on `windows-2022` (Visual Studio 2022), runs
+### 🟢 5.4 Continuous integration (P2)
+A GitHub Actions workflow (`.github/workflows/ci.yml`, running on GitHub since 1.0.0): on every push to main and every pull request it builds the VST3, the Standalone and the test program on `windows-2022` (Visual Studio 2022), runs
 `UltraGateSmokeTest`, builds and tests the installer, and validates the VST3 with pluginval 1.0.4 (pinned, checked against its SHA-256) at strictness 5. `.github/workflows/release.yml` publishes a release when a `v<version>` tag is
 pushed: it checks the tag against `CMakeLists.txt` and the CHANGELOG, runs all of the above, and attaches the installer, a zip of the VST3 and `SHA256SUMS.txt` with the CHANGELOG section as the notes. Still open: caching JUCE, and running the tests
-with the licence check compiled in.
+with the licence check compiled in. The pluginval download is retried up to five times, because GitHub's download servers sometimes fail (a `jwt:expired` error stopped one run).
 
 ---
 
 ## 6. Build and distribution
 
-### ⚪ 6.1 Installer and packaging (P3)
+### 🟢 6.1 Installer and packaging (P3)
 An installer (`installer/`, Inno Setup; built by `installer\build-installer.ps1`, tested by `installer\Test-Installer.ps1`): the VST3 and the Standalone each in a folder you choose, all users or just you, the four preset banks into
 `%APPDATA%\UltraGate\Presets` with a keep / replace / none choice, Microsoft's Visual C++ runtime only when it is missing, and an uninstaller that never removes presets. Not code-signed yet (Windows may warn about an unknown publisher).
 
@@ -774,25 +774,11 @@ clear unlicensed-state messaging in the editor.
 Everything not done, in a suggested order. The numbers point to the items above.
 
 > [!IMPORTANT]
-> 🔴 pluginval passes, but nothing below is proven until the plugin has run in a real host.
+> 🟢 1.0.0 was validated with pluginval in CI and on an installed copy, and tried by hand in a DAW. One check is left.
 
-**🔴 Before anything else**
-1. **Host validation (5.1):** load the VST3 in a DAW (pluginval already passes).
-2. **A hands-on pass through the browser (2.5, 3.8):** stars and the F key, filters, dragging rows, Alt+Up / Alt+Down, the MOVE
-   and BANKS menus, import and export dialogs, deleting a bank (Recycle Bin), the SAVE AS, INFO and notes forms.
-3. **A screen-reader check** (NVDA or Narrator) of the toolbar, the browser lists and the forms (3.4).
+**🔴 Open**
+1. **A screen-reader check** (NVDA or Narrator) of the toolbar, the browser lists and the forms (3.4).
 
-**🔴 To release**
-4. Real presets (2.3): listen to the generated banks (4.7), keep the good presets and decide what ships with the plug-in.
-5. JUCE licence and third-party notices (6.4).
-6. Signing the installer (6.1), the first run of the CI workflows (5.4), and a real licensing scheme if one is wanted (7).
-
-**🟠 UI.** A UI review now that the features are in (the window may grow, and resizing is an option), large text and user colour schemes (3.4).
-
-**🟠 Sound design.** Tune the Randomizer's ranges by listening (4.6).
-
-**🟠 DSP.** A hands-on DAW pass of the host sync work (4.4), a sidechain trigger (4.5).
-
-**🟠 Testing.** Mouse-driven UI tests (5.2), automation and threading stress tests (5.3).
-
-**⚪ Other platforms.** macOS and Linux (6.2).
+**Ideas for later versions** (nothing here is needed for 1.0.0): sign the installer (6.1) so Windows does not warn about an unknown publisher; cache JUCE in CI to shorten the build (5.4);
+a real licensing scheme only if one is wanted (7); large text and user colour schemes (3.4); mouse-driven UI tests (5.2) and automation and threading stress tests (5.3); macOS and Linux (6.2).
+When the Randomizer's ranges change, they should come as new banks next to the shipped ones, so presets people rely on keep their sound.
