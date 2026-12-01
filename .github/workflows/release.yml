@@ -23,7 +23,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: The tag is the version in CMakeLists.txt, and the CHANGELOG has its section
         id: version
@@ -51,7 +51,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Get what CI built
         uses: actions/download-artifact@v4

@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configure (downloads JUCE)
         run: cmake -G "Visual Studio 17 2022" -A x64 -B build -DULTRAGATE_BUILD_TESTS=ON
