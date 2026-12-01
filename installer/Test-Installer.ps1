@@ -113,7 +113,8 @@ try
     Check ((Hash (Join-Path $standaloneDir 'UltraGate.exe')) -eq (Hash (Join-Path $staging 'standalone\UltraGate.exe'))) 'the Standalone is in the folder chosen for it and identical to the build'
     Check (-not (Test-Path (Join-Path $programs 'UltraGate.exe'))) 'the Standalone is not in the default folder'
     Check (Test-Path $shortcut) 'the Start menu shortcut exists'
-    Check ((New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath -eq (Join-Path $standaloneDir 'UltraGate.exe')) 'the shortcut points to the chosen folder'
+    $shortcutTarget = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut).TargetPath
+    Check ((Hash $shortcutTarget) -eq (Hash (Join-Path $standaloneDir 'UltraGate.exe')) -and (Hash $shortcutTarget) -ne '') 'the shortcut points to the chosen folder'
     foreach ($doc in 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md') { Check (Test-Path (Join-Path $programs "docs\$doc")) "docs\$doc is installed" }
     foreach ($bank in $banks)
     {
