@@ -170,8 +170,9 @@ section for it in the CHANGELOG) runs the same checks and then publishes a relea
 
 ## Versioning
 
-UltraGate uses [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`). Versions below 1.0.0 are pre-release,
-so minor versions may change behavior.
+UltraGate uses [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`). From 1.0.0 on, what you have saved keeps working: parameter IDs, the preset and bank
+file formats (version 2, with older files read and converted) and the saved session format do not change in an incompatible way within 1.x; anything that would
+break a saved session or preset waits for 2.0.0. Fixes and additions come in 1.x.y and 1.x.0. The versions before 1.0.0 were pre-releases.
 
 - The version is set in one place: `project(UltraGate VERSION x.y.z ...)` in [CMakeLists.txt](CMakeLists.txt).
 - It is used for the plugin version reported to the host, the footer and ABOUT panel in the editor, and the binary's version info.

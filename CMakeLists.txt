@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Jared Mathes
 cmake_minimum_required(VERSION 3.22)
 
-project(UltraGate VERSION 0.47.5 LANGUAGES CXX)
+project(UltraGate VERSION 1.0.0 LANGUAGES CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "UltraGate must be built as a 64-bit target. "

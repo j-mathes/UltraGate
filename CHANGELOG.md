@@ -4,7 +4,10 @@ All notable changes to UltraGate are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased (1.0.0)
+## 1.0.0
+
+The first stable release. It is the 0.47.5 plug-in (a 16-step gate of up to 32 steps with four patterns, any tempo and time signature, two effect channels, presets in banks, the Randomizer, Mutate and GENERATE BANK, macros, the morph pad and the animator, the help and tutorial, the debug report)
+with an installer, a public repository and continuous integration. From here, parameter IDs and the preset, bank and session formats keep working through 1.x (see the README's Versioning section).
 
 ### Changed (preparing the public repository; no change to the sound or the files)
 - **The project's address is in the program.** `Source/ProjectInfo.h` holds it once; the ABOUT tab has a VIEW SOURCE ON GITHUB button that opens it in your web browser only when you click it (UltraGate itself still makes no network requests, and the tab says so), the

@@ -14,7 +14,7 @@ in [TUTORIAL.md](TUTORIAL.md).
 | 🟠 | Open, P2: worthwhile |
 | ⚪ | Open, P3: nice to have |
 
-## Status at a glance (version 0.47.5)
+## Status at a glance (version 1.0.0)
 
 | Item | Status |
 |------|--------|
