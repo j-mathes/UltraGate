@@ -84,10 +84,21 @@ jobs:
           name: UltraGate-vst3
           path: vst3
 
-      # pluginval is pinned to a release and checked against its SHA-256, so what runs here is what was looked at.
+      # pluginval is pinned to a release and checked against its SHA-256, so what runs here is what was looked at. GitHub's download servers
+      # now and then answer with an error (once: "jwt:expired"), so the download is tried a few times before the job gives up.
       - name: Get pluginval 1.0.4
         run: |
-          Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip -UseBasicParsing
+          $url = 'https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip'
+          for ($attempt = 1; ; $attempt++) {
+            try {
+              Invoke-WebRequest -Uri $url -OutFile pluginval.zip -UseBasicParsing
+              break
+            } catch {
+              if ($attempt -ge 5) { throw }
+              Write-Host "Download failed (attempt $attempt of 5): $($_.Exception.Message). Trying again."
+              Start-Sleep -Seconds (10 * $attempt)
+            }
+          }
           $hash = (Get-FileHash pluginval.zip -Algorithm SHA256).Hash
           if ($hash -ne 'C08E61CE3B96DB41636F8EC7E76F4C7E2C13EBDAC7FA1B5A1F52B4F32EC715AB') { throw "pluginval.zip has an unexpected SHA-256: $hash" }
           Expand-Archive pluginval.zip -DestinationPath pluginval
