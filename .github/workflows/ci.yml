@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Jared Mathes
+#
+# Builds UltraGate on Windows, runs the tests, builds and tests the installer, and validates the VST3 with pluginval.
+# It runs for every push to main and every pull request, by hand (Actions > CI > Run workflow), and as the first step of a release (release.yml).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build, test and package
+    # Pinned to the image with Visual Studio 2022 (17.14), which is what UltraGate is built and tested with; "windows-latest" is a newer Visual Studio.
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Configure (downloads JUCE)
+        run: cmake -G "Visual Studio 17 2022" -A x64 -B build -DULTRAGATE_BUILD_TESTS=ON
+
+      - name: Build the VST3, the Standalone and the test program
+        run: cmake --build build --config Release --target UltraGate_VST3 UltraGate_Standalone UltraGateSmokeTest -- /m
+
+      - name: Run the tests
+        timeout-minutes: 15
+        run: build\UltraGateSmokeTest_artefacts\Release\UltraGateSmokeTest.exe
+
+      - name: Install Inno Setup
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --yes --no-progress }
+
+      # The scripts are written for Windows PowerShell 5.1, so they run in it.
+      - name: Build the installer
+        run: |
+          powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1 -SkipBuild
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test the installer
+        timeout-minutes: 15
+        run: |
+          powershell -ExecutionPolicy Bypass -File installer\Test-Installer.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Keep the VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: UltraGate-vst3
+          path: build/UltraGate_artefacts/Release/VST3
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: UltraGate-installer
+          path: dist/UltraGate-*-Setup.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  pluginval:
+    name: Validate the VST3 with pluginval
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Get the VST3 that was built
+        uses: actions/download-artifact@v4
+        with:
+          name: UltraGate-vst3
+          path: vst3
+
+      # pluginval is pinned to a release and checked against its SHA-256, so what runs here is what was looked at.
+      - name: Get pluginval 1.0.4
+        run: |
+          Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip -UseBasicParsing
+          $hash = (Get-FileHash pluginval.zip -Algorithm SHA256).Hash
+          if ($hash -ne 'C08E61CE3B96DB41636F8EC7E76F4C7E2C13EBDAC7FA1B5A1F52B4F32EC715AB') { throw "pluginval.zip has an unexpected SHA-256: $hash" }
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+
+      # pluginval is a Windows GUI program: PowerShell does not wait for it, and it sets no $LASTEXITCODE, so it is started and waited for explicitly,
+      # and its log (which ends with SUCCESS when everything passed) is checked as well as its exit code.
+      - name: Validate (strictness 5)
+        run: |
+          $logs = Join-Path $PWD 'pluginval-logs'
+          $arguments = @('--validate-in-process', '--strictness-level', '5', '--output-dir', $logs, (Join-Path $PWD 'vst3\UltraGate.vst3'))
+          $process = Start-Process -FilePath (Join-Path $PWD 'pluginval\pluginval.exe') -ArgumentList $arguments -Wait -PassThru
+          $log = Get-ChildItem $logs -File -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $log) { throw 'pluginval wrote no log.' }
+          Get-Content $log.FullName
+          if ($process.ExitCode -ne 0) { throw "pluginval exited with $($process.ExitCode)." }
+          if ((Get-Content $log.FullName -Tail 1) -ne 'SUCCESS') { throw 'The pluginval log does not end with SUCCESS.' }
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pluginval-logs
+          path: pluginval-logs
+          if-no-files-found: ignore
+          retention-days: 14

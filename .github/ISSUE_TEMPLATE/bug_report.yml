@@ -1,0 +1,59 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting it. The quickest way to a fix is the **debug report**: in UltraGate open **SETTINGS > HELP > SAVE DEBUG REPORT**, then drag the two files it makes
+        (a `.html` and a `.json`) into the last box below. They describe the plug-in as it is now and hold no license key, user name, computer name or file path.
+        For a security problem, please do not use this form: see the [security policy](https://github.com/j-mathes/UltraGate/security/policy).
+  - type: input
+    id: version
+    attributes:
+      label: UltraGate version
+      description: Shown in the footer of the window and on the ABOUT tab.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Which one
+      options:
+        - VST3 plug-in
+        - Standalone application
+        - Installer
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: DAW or host, and its version
+      placeholder: "for example Reaper 7.20, Cubase 14, Ableton Live 12"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "for example Windows 11 24H2"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw or heard, and what you did just before.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you can make it happen again, how?
+  - type: textarea
+    id: report
+    attributes:
+      label: Debug report
+      description: Drag the `.html` and `.json` files here.

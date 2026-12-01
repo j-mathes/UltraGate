@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Jared Mathes
+#
+# Publishes a release when a version tag is pushed (git tag v1.0.0; git push origin v1.0.0):
+#   1. checks that the tag is the version in CMakeLists.txt and that CHANGELOG.md has a section for it;
+#   2. runs all of ci.yml (build, tests, installer, pluginval);
+#   3. makes a GitHub Release with the installer, a zip of the VST3 and SHA256SUMS.txt, and the CHANGELOG section as the notes.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Check the tag
+    runs-on: windows-2022
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: The tag is the version in CMakeLists.txt, and the CHANGELOG has its section
+        id: version
+        run: |
+          $match = [regex]::Match((Get-Content CMakeLists.txt -Raw), 'project\s*\(\s*UltraGate\s+VERSION\s+(\d+\.\d+\.\d+)')
+          if (-not $match.Success) { throw 'No version found in CMakeLists.txt.' }
+          $version = $match.Groups[1].Value
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "The tag is $env:GITHUB_REF_NAME but CMakeLists.txt says $version." }
+          if ((Get-Content CHANGELOG.md -Raw) -notmatch "(?m)^## $([regex]::Escape($version))\s*$") { throw "CHANGELOG.md has no '## $version' section." }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+  ci:
+    name: Build and test
+    needs: checks
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish the release
+    needs: [checks, ci]
+    runs-on: windows-2022
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.checks.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Get what CI built
+        uses: actions/download-artifact@v4
+        with:
+          name: UltraGate-vst3
+          path: vst3
+
+      - name: Get the installer
+        uses: actions/download-artifact@v4
+        with:
+          name: UltraGate-installer
+          path: dist
+
+      - name: Make the files of the release
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item "dist\UltraGate-$env:VERSION-Setup.exe" release
+          Compress-Archive -Path vst3\UltraGate.vst3 -DestinationPath "release\UltraGate-$env:VERSION-VST3.zip"
+
+          $sums = Get-ChildItem release -File | Sort-Object Name | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }
+          $sums | Set-Content -Path release\SHA256SUMS.txt -Encoding ascii
+          $sums
+
+          # the notes are the CHANGELOG section of this version
+          $lines = Get-Content CHANGELOG.md
+          $start = [array]::FindIndex($lines, [Predicate[string]] { param($l) $l -match "^## $([regex]::Escape($env:VERSION))\s*$" })
+          $end = $lines.Count
+          for ($i = $start + 1; $i -lt $lines.Count; $i++) { if ($lines[$i] -match '^## ') { $end = $i; break } }
+          $notes = @($lines[($start + 1)..($end - 1)])
+          $notes += ''
+          $notes += 'The SHA-256 checksums are in `SHA256SUMS.txt`. The installer is not code-signed, so Windows may warn about an unknown publisher; it carries Microsoft''s Visual C++ runtime and installs it only when the PC lacks it.'
+          $notes | Set-Content -Path release-notes.md -Encoding utf8
+
+      - name: Create the release
+        run: |
+          $flags = @()
+          if ($env:VERSION -match '^0\.') { $flags += '--prerelease' }
+          $files = @(Get-ChildItem release -File | ForEach-Object { $_.FullName })
+          gh release create "$env:GITHUB_REF_NAME" @files --title "UltraGate $env:VERSION" --notes-file release-notes.md --verify-tag @flags
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

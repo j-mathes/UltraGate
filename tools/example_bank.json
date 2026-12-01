@@ -1,0 +1,85 @@
+{
+  "bank": {
+    "name": "Example",
+    "author": "UltraGate",
+    "description": "A few presets that show what a bank made with tools/make_bank.py can hold: other step sizes and feels, FREE lengths, two rows, a pattern chain and effects.",
+    "revision": 1
+  },
+  "presets": [
+    {
+      "name": "Four On The Floor",
+      "category": "Gates",
+      "tags": ["Gate", "4/4"],
+      "description": "A step on every beat. The pattern follows the bar, so it also fits other time signatures.",
+      "gate": { "attack": 0.0, "decay": 0.3 },
+      "timing": { "step": "1/16", "length": "auto" },
+      "patterns": { "1": { "steps": "x... x... x... x..." } },
+      "channels": [ { "delay": { "on": false }, "filter": { "on": false }, "mod": { "on": false }, "eq": { "on": false } }, {} ]
+    },
+    {
+      "name": "Waltz Chop",
+      "category": "Gates",
+      "tags": ["Gate", "Waltz", "3/4"],
+      "description": "Twelve 1/16 steps (one bar of 3/4), accents on the beats. FREE, so it keeps its length in any time signature.",
+      "gate": { "attack": 0.0, "decay": 0.2 },
+      "timing": { "step": "1/16", "length": 12 },
+      "patterns": { "1": { "steps": "x..x .x.x ..xx", "ties": "...x ...x ...." } }
+    },
+    {
+      "name": "Triplet Roll",
+      "category": "Gates",
+      "tags": ["Gate", "Triplet"],
+      "description": "1/8 triplets, twelve of them: four beats of three.",
+      "gate": { "attack": 0.05, "decay": 0.25 },
+      "timing": { "step": "1/8", "feel": "triplet", "length": 12 },
+      "patterns": { "1": { "steps": "xxx x.x xxx .xx" } }
+    },
+    {
+      "name": "Five Four Stomp",
+      "category": "Gates",
+      "tags": ["Gate", "5/4"],
+      "description": "Ten 1/8 steps: one bar of 5/4.",
+      "gate": { "attack": 0.0, "decay": 0.15, "shuffle": 0.2 },
+      "timing": { "step": "1/8", "length": 10 },
+      "patterns": { "1": { "steps": "x.x.x.x..x" } }
+    },
+    {
+      "name": "Two Bar Phrase",
+      "category": "Chains",
+      "tags": ["Two rows", "32 steps"],
+      "description": "Thirty-two 1/16 steps (two bars of 4/4): the grid shows two rows.",
+      "gate": { "attack": 0.0, "decay": 0.3 },
+      "timing": { "step": "1/16", "length": 32 },
+      "patterns": { "1": { "steps": "x..x..x. x..x..x. x.x.x.x. x..xx..x", "ties": "........ ........ ........ ......x." } }
+    },
+    {
+      "name": "Pattern Chain",
+      "category": "Chains",
+      "tags": ["Patterns", "Chain"],
+      "description": "Four patterns that follow each other, one per bar.",
+      "gate": { "pattern_mode": "1>4", "auto_switching": true },
+      "timing": { "step": "1/16", "length": "auto" },
+      "patterns": {
+        "1": { "steps": "x... x... x... x..." },
+        "2": { "steps": "x.x. x.x. x.x. x.x." },
+        "3": { "steps": "x..x ..x. x..x ..x." },
+        "4": { "steps": "xxxx .... xxxx .x.x" }
+      }
+    },
+    {
+      "name": "Dotted Echo",
+      "category": "Delay",
+      "tags": ["Delay", "Dotted"],
+      "description": "Seven dotted 1/8 steps with a tempo-synced echo on both channels.",
+      "gate": { "attack": 0.1, "decay": 0.4 },
+      "timing": { "step": "1/8", "feel": "dotted", "length": 7 },
+      "patterns": { "1": { "steps": "x.x..x." } },
+      "channels": [
+        { "delay": { "on": true, "sync": true, "time": "3/4", "multiplier": "x1", "feedback": 0.45, "level": 0.4 },
+          "filter": { "on": true, "type": "bp", "cutoff": 0.4, "reso": 0.3, "lfo": 0.2 }, "pan": 0.3 },
+        { "delay": { "on": true, "sync": true, "time": "1/2", "multiplier": "x1.5", "feedback": 0.35, "level": 0.35 },
+          "mod": { "on": true, "type": "phaser", "rate": 0.2, "depth": 0.5, "width": 0.8 }, "pan": 0.7 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format": "ultragate-bank",
+  "version": 2,
+  "formatVersion": 2,
+  "bankMetadata": {
+    "name": "Starter",
+    "author": "UltraGate",
+    "description": "The starting point: the default settings.",
+    "createdAt": "2026-11-24T00:00:00Z",
+    "revision": 2
+  },
+  "presets": [
+    {
+      "id": "7b0f1c1e-4e3a-4a52-9c8e-1d0a5e6f7001",
+      "name": "Init",
+      "metadata": {
+        "author": "UltraGate",
+        "category": "Gates",
+        "tags": [
+          "Init"
+        ],
+        "description": "The default settings: a pattern of 16 steps at 1/16 that follows the bar, and both channels with their default effects.",
+        "createdAt": "2026-11-24T00:00:00Z",
+        "modifiedAt": "2026-11-24T00:00:00Z"
+      },
+      "params": {}
+    }
+  ]
+}

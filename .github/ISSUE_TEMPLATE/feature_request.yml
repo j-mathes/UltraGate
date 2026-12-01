@@ -1,0 +1,24 @@
+name: Feature request
+description: An idea for UltraGate
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea. Please look at the [CHANGELOG](https://github.com/j-mathes/UltraGate/blob/main/CHANGELOG.md) and the [ENHANCEMENTS](https://github.com/j-mathes/UltraGate/blob/main/ENHANCEMENTS.md) list first: it may be done or planned already.
+        UltraGate makes no network requests, and a feature that needs one will not be added.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do that you cannot do now?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: A sketch, a similar feature in another plug-in, anything that helps.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do instead today?
