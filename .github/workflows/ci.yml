@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Get the VST3 that was built
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: UltraGate-vst3
           path: vst3
